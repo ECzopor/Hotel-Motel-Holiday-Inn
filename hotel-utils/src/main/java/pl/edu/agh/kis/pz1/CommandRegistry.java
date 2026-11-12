@@ -4,6 +4,13 @@ public final class CommandRegistry {
     private final java.util.Map<String, java.util.function.Supplier<? extends Command>> factories =
             new java.util.HashMap<>();
 
+    public void legal_commands()
+    {
+        PricesCommand pr = new PricesCommand();
+        register("prices", pr);
+    }
+
+
     public void register(String name,
                          java.util.function.Supplier<? extends Command> factory) {
         java.util.Objects.requireNonNull(factory, "factory");

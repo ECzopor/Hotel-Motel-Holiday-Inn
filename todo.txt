@@ -1,0 +1,8 @@
+TODO:
+0) napisz wlasna mape, i wykorzytsaj ja w hotelu main
+1)komendy
+2)walidacja przed zmianą stanu
+3)zawsze dodani aliczba dni
+4) ADD OPISY DO KAZDEJ Z FUNKCJI
+5)
+6)

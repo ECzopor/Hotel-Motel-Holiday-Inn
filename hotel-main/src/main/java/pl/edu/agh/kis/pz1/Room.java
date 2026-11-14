@@ -1,5 +1,4 @@
 package pl.edu.agh.kis.pz1;
-
 import java.math.BigDecimal;
 
 public class Room {
@@ -18,8 +17,9 @@ public class Room {
         stay = null;
 
     }
+    public int get_price_for_day()
+    {
+        return price_for_one_day;
+    }
 
-
-
-    public void reserve();
 }

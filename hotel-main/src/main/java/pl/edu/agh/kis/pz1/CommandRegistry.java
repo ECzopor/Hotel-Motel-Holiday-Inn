@@ -4,12 +4,10 @@ public final class CommandRegistry {
     private final java.util.Map<String, java.util.function.Supplier<? extends Command>> factories =
             new java.util.HashMap<>();
 
-    public void legal_commands()
+    public void legal_commands(MyMap<String, Hotel> lh)
     {
-        PricesCommand pr = new PricesCommand();
-        register("prices", pr);
+        register("prices", () -> new PricesCommand(lh));
     }
-
 
     public void register(String name,
                          java.util.function.Supplier<? extends Command> factory) {

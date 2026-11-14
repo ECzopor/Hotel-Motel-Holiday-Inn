@@ -26,6 +26,8 @@ public class Hotel {
         number_of_floors=f;
         number_of_rooms=r;
         rooms = new MyMap<>();
+        taken_rooms = new ArrayList<>();
+        free_rooms = new ArrayList<>();
 
         for(int i =1; i <= number_of_floors; i++)
         {
@@ -38,5 +40,10 @@ public class Hotel {
             }
         }
     }
+    public MyMap<Integer, Room> get_rooms()
+    {
+        return rooms;
+    }
+
     //bedzie potem jeszcze konstruktor hotela z csv
 }

@@ -9,6 +9,9 @@ public final class CommandRegistry {
         register("prices", () -> new PricesCommand(h));
         register("view", () -> new ViewCommand(h));
         register("checkin", () -> new CheckInCommand(h));
+        register("checkout", () -> new CheckOutCommand(h));
+        register("list", () -> new CheckOutCommand(h));
+        register("exit", () -> new ExitCommand());
     }
 
     public void register(String name,

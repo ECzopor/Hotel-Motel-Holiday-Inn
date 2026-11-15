@@ -75,4 +75,10 @@ public class MyMap<K,V> implements Map<K, V>{
     public int hashCode() {
         return Objects.hash(keys_ls, vals_ls);
     }
+
+    public int size()
+    {
+        return keys_ls.size();
+    }
+
 }

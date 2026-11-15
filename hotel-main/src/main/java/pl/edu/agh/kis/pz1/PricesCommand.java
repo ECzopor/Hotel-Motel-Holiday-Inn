@@ -8,6 +8,7 @@ public class PricesCommand implements Command{
         hotel = h;
     }
 
+    @Override
     public boolean execute()
     {
         MyMap<Integer, Room> rooms = hotel.get_rooms();

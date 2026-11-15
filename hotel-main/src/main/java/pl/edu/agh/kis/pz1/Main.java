@@ -8,10 +8,6 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Clock clock = Clock.fixed(
-                Instant.parse("2026-10-20T12:00:00Z"), ZoneOffset.UTC);
-        LocalDate today = LocalDate.now(clock);
-
         Scanner scanner = new Scanner(System.in);
         //if no csv: TODO: later do the csv
         Hotel hotel = new Hotel(50, 3, 90);

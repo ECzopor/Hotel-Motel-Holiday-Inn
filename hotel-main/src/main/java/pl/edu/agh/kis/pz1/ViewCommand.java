@@ -9,6 +9,7 @@ public class ViewCommand implements Command{
         hotel =h;
     }
 
+    @Override
     public boolean execute()
     {
         System.out.println("Podaj numer pokoju: ");

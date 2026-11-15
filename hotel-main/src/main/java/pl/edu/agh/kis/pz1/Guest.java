@@ -9,4 +9,10 @@ public class Guest {
         name = n;
         surname = s;
     }
+    public String get_info()
+    {
+        String str = name+" "+surname;
+        return str.trim();
+    }
+
 }

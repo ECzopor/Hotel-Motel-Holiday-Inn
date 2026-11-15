@@ -1,23 +1,16 @@
 package pl.edu.agh.kis.pz1;
 
 
-import java.lang.reflect.Array;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
 import java.util.Scanner;
 
-/**
- * INPUT FORMAT:
- * checkin -n <numer_of_room> -mg <main_guest> -og <other_guests> -d <starting_date> -nod <numer_of_days> -n <notes>
- * WHERE notes, other_guests and starting_date are optional
- */
+
 public class CheckInCommand implements Command{
     Hotel hotel;
     CheckInCommand(Hotel h)
@@ -25,55 +18,100 @@ public class CheckInCommand implements Command{
         hotel = h;
     }
 
+    @Override
     public boolean execute()
     {
         System.out.println("Podaj numer pokoju: ");
         Scanner scanner = new Scanner(System.in);
         int number = scanner.nextInt();
         scanner.nextLine();
-        if(!hotel.get_rooms().contains(number))
+        while(!hotel.get_rooms().contains(number) || hotel.get_rooms().get(number).is_taken())
         {
-            throw new IllegalArgumentException("Musisz podać numer pokoju, który istnieje");
+            System.out.println("Musisz podać numer pokoju, który istnieje i jest wolny");
+            System.out.println("Podaj numer pokoju: ");
+            number = scanner.nextInt();
+            scanner.nextLine();
+
         }
         Room room = hotel.get_rooms().get(number);
-        if(room.is_taken())
+
+
+        System.out.println("Podaj <imię naziwsko> głównego gościa: ");
+        String str = scanner.nextLine().trim();
+        while(!str.contains(" "))
         {
-            throw new IllegalArgumentException("Musisz podać numer pokoju, który jest wolny");
+            System.out.println("Musisz podać imię oraz nazwisko głównego gościa: ");
+            System.out.println("Podaj <imię naziwsko> głównego gościa: ");
+             str = scanner.nextLine().trim();
+        }
+        int space_id = str.indexOf(" ");
+        String name = str.substring(0, space_id);
+        String surname = str.substring(space_id+1);
+        Guest main_guest = new Guest(name, surname);
+
+
+        System.out.println("Podaj liczbę innych gości(Opcjonalne - jeżeli brak wstaw 0): ");
+        int number_of_others = scanner.nextInt();
+        scanner.nextLine();
+        ArrayList<Guest> other_list = new ArrayList<>();
+        while(number_of_others != 0)
+        {
+            System.out.println("Podaj <imię naziwsko> gościa: ");
+            String guest = scanner.nextLine().trim();
+            while(!guest.contains(" "))
+            {
+                System.out.println("Musisz podać imię oraz nazwisko głównego gościa: ");
+                guest = scanner.nextLine().trim();
+            }
+
+            space_id = guest.indexOf(" ");
+            name = guest.substring(0, space_id);
+            surname = guest.substring(space_id+1);
+            Guest other_guest = new Guest(name, surname);
+            other_list.add(other_guest);
+            number_of_others--;
         }
 
-        System.out.println("Podaj imię głównego gościa: ");
-        String name = scanner.nextLine();
-        if(name.isEmpty()) throw new IllegalArgumentException("Musisz podać imię głównego gościa");
 
-        System.out.println("Podaj imiona innych gości odzielone spacją (Opcjonalne - jeżeli brak zostaw puste): ");
-        String other_guests = scanner.nextLine().trim();
-        ArrayList<String> other_list = new ArrayList<>();
-        if(!other_guests.isEmpty())
-        {
-            String[] splited = other_guests.split("\\s+");
-            other_list = new ArrayList<>(Arrays.asList(splited));
-        }
-        
-        System.out.println("Podaj datę zakwaterowania [DD MM YYYY] (Opcjonalne - jeżeli brak przyjmuję datę dzisiejszą: ");
-        String date_string = scanner.nextLine().trim();
         Clock clock = Clock.fixed(
                 Instant.parse("2026-10-20T12:00:00Z"), ZoneOffset.UTC);
-        LocalDate date = LocalDate.now(clock);;
-        if(!date_string.isEmpty())
+        LocalDate date = LocalDate.now(clock);
+        while(true)
         {
-            DateFormat formater = new SimpleDateFormat("dd MM yyyy");
-            date = formater.parse(date_string);
+            System.out.println("Podaj datę zakwaterowania [DD MM YYYY] (Opcjonalne - jeżeli brak przyjmuję datę dzisiejszą: ");
+            String date_string = scanner.nextLine().trim();
+
+            if(date_string.isEmpty())break;
+            try{
+                DateTimeFormatter formater = DateTimeFormatter.ofPattern("dd MM yyyy");
+                date = LocalDate.parse(date_string, formater);
+                break;
+            }
+            catch(DateTimeParseException e)
+            {
+                System.out.println("Niepoprawny format daty. Użyj [dd MM yyyy]");
+            }
+
         }
 
+        System.out.println("Podaj dodatnią liczbę dni pobytu: ");
         int numer_of_days = scanner.nextInt();
         scanner.nextLine();
-        if(!numer_of_days)
+        while(numer_of_days < 0)
         {
-            throw new IllegalArgumentException("Musisz podać liczbę dni pobytu");
+            System.out.println("Musisz podać dodatnią liczbę dni pobytu");
+            System.out.println("Podaj dodatnią liczbę dni pobytu: ");
+            numer_of_days = scanner.nextInt();
+            scanner.nextLine();
         }
 
+        System.out.println("Podaj notatki do rezerwacji: ");
         String note = scanner.nextLine();
-
-        room.reserve(name, other_list, date, numer_of_days, note);
+         if (room.reserve(main_guest, other_list, date, numer_of_days, note))
+         {
+             System.out.println("Reserwacja wykonana pomyślnie:]");
+             return true;
+         }
+         return false;
     }
 }

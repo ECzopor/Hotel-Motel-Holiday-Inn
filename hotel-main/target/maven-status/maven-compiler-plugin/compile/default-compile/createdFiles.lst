@@ -1,5 +1,6 @@
 pl/edu/agh/kis/pz1/Main.class
 pl/edu/agh/kis/pz1/PricesCommand.class
+pl/edu/agh/kis/pz1/ViewCommand.class
 pl/edu/agh/kis/pz1/Command.class
 pl/edu/agh/kis/pz1/Guest.class
 pl/edu/agh/kis/pz1/Stay.class

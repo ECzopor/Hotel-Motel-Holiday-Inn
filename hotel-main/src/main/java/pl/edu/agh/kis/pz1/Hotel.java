@@ -18,11 +18,9 @@ public class Hotel {
      * @param r - numeber of rooms in the hotel
      * @param f - number of floors in the hotel
      * @param base - price of the room for one person (in grosz)
-     * @param n - name of the hotel
      */
-    Hotel (int r, int f, int base, String n)
+    Hotel (int r, int f, int base)
     {
-        name = n;
         number_of_floors=f;
         number_of_rooms=r;
         rooms = new MyMap<>();
@@ -44,6 +42,4 @@ public class Hotel {
     {
         return rooms;
     }
-
-    //bedzie potem jeszcze konstruktor hotela z csv
 }

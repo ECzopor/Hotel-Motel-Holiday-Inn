@@ -1,17 +1,15 @@
 package pl.edu.agh.kis.pz1;
 
 public class PricesCommand implements Command{
-    String hotel_name;
-    MyMap<String, Hotel> list_of_hotels;
+    Hotel hotel;
 
-    PricesCommand(MyMap<String, Hotel> lh)
+    PricesCommand(Hotel h)
     {
-        list_of_hotels = lh;
+        hotel = h;
     }
 
     public boolean execute()
     {
-        Hotel hotel = list_of_hotels.get(hotel_name);
         MyMap<Integer, Room> rooms = hotel.get_rooms();
         for(Integer k : rooms.keys())
         {
@@ -20,10 +18,4 @@ public class PricesCommand implements Command{
         }
         return true;
     }
-    public void setter(String str)
-    {
-        str = str.strip();
-        hotel_name = str;
-    }
-
 }

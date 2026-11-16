@@ -40,8 +40,26 @@ public class Hotel {
     }
     public void insert_room(String[] arr)
     {
+        //room_id, max_capacity, price_for_one_day, desc, main_guest, other_guests, starting_date, numer_of_days, notes)
+        int room_id = Integer.parseInt(arr[0]);
+        int max_capacity= Integer.parseInt(arr[1]);
+        int price_for_one_day= Integer.parseInt(arr[2]);
+        String desc = arr[3];
+        Room r = new Room(room_id, max_capacity, price_for_one_day, desc);
 
+        //stay:
+        if(arr[4] != "")
+        {
+
+            //reserve(Guest name, ArrayList<Guest> other_list, LocalDate date, int numer_of_days,String note)
+            r.reserve(arr[4], )
+        }
     }
+    public String[] get_info_for_csv()
+    {
+        return new String[]{Integer.toString(number_of_rooms), Integer.toString(number_of_floors)};
+    }
+
 
     public MyMap<Integer, Room> get_rooms()
     {

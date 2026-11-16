@@ -1,6 +1,6 @@
 package pl.edu.agh.kis.pz1;
 import java.time.LocalDate;
-import java.util.ArrayList;
+import java.util.ArrayList;import java.util.Collections;import java.util.List;
 
 public class Room {
     Hotel hotel;
@@ -15,6 +15,15 @@ public class Room {
         max_capacity =cap;
         price_for_one_day=p;
         desc="";
+        stay = null;
+
+    }
+    Room(int num, int cap, int p, String d)
+    {
+        number = num;
+        max_capacity =cap;
+        price_for_one_day=p;
+        desc=d;
         stay = null;
 
     }
@@ -60,5 +69,12 @@ public class Room {
     }
     public void free_the_room(){
         stay = null;
+    }
+    public String[] get_info_for_csv()
+    {
+        ArrayList<String> arr = new ArrayList<>(List.of(Integer.toString(number), Integer.toString(max_capacity), Integer.toString(price_for_one_day), desc));
+        if (stay != null) arr.addAll(stay.get_info_for_csv());
+        else Collections.addAll(arr, "", "", "","", "");
+        return arr.toArray(new String[0]);
     }
 }

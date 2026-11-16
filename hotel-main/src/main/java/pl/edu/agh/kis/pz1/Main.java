@@ -1,13 +1,14 @@
 package pl.edu.agh.kis.pz1;
 
-import java.io.FileNotFoundException;
+import java.io.File;import java.io.FileNotFoundException;
 import java.io.FileReader;
-import java.time.Clock;
+import java.io.FileWriter;import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.Scanner;
 import com.opencsv.CSVReader;
+import com.opencsv.CSVWriter;
 
 public class Main {
     public static void main(String[] args) {
@@ -55,6 +56,28 @@ public class Main {
             if(line.isEmpty())continue;
             Command command = cr.create(line);
             endcode = command.execute();
+        }
+
+        Clock clock = Clock.fixed(
+                Instant.parse("2026-10-20T12:00:00Z"), ZoneOffset.UTC);
+        LocalDate date = LocalDate.now(clock);
+        String file_name = "saved-hotel" + date + ".csv";
+        File file = new File(file_name);
+        try(FileWriter output = new FileWriter(file);
+            CSVWriter writer = new CSVWriter(output)){
+            String[] header = hotel.get_info_for_csv();
+            writer.writeNext(header);
+            for(int k : hotel.get_rooms().keys())
+            {
+                Room room = hotel.get_rooms().get(k);
+                String[] data = room.get_info_for_csv();
+                writer.writeNext(data);
+            }
+        }
+        catch(Exception e)
+        {
+            System.out.println("Błąd podczas zapisu danych");
+            e.printStackTrace();
         }
     }
 }

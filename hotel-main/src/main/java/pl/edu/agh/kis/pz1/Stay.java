@@ -4,7 +4,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
-import java.time.temporal.ChronoUnit;
+import java.time.temporal.ChronoUnit;import java.util.List;
 
 public class Stay {
     Guest main_guest;
@@ -61,4 +61,26 @@ public class Stay {
         }
         return (int) ChronoUnit.DAYS.between(starting_date, date);
     }
+
+    public ArrayList<String> get_info_for_csv()
+    {
+        ArrayList<String> list = new ArrayList<>();
+
+        list.add(main_guest.get_info());
+        String str = "";
+        if(other_guests != null)
+        {
+            for(Guest g : other_guests)
+            {
+                str += g.get_info();
+            }
+        }
+        list.add(str);
+        list.add(starting_date.toString());
+        list.add(Integer.toString(numer_of_days));
+        list.add(notes);
+
+        return list;
+    }
+
 }

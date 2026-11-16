@@ -32,6 +32,17 @@ public class Hotel {
             }
         }
     }
+    Hotel (int r, int f)
+    {
+        number_of_floors=f;
+        number_of_rooms=r;
+        rooms = new MyMap<>();
+    }
+    public void insert_room(String[] arr)
+    {
+
+    }
+
     public MyMap<Integer, Room> get_rooms()
     {
         return rooms;

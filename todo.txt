@@ -6,5 +6,5 @@ TODO:
  (all lines -> room_id, max_capacity, price_for_one_day, desc, main_guest, other_guests, starting_date, numer_of_days, notes)
 2)walidacja przed zmianą stanu
 4) ADD OPISY DO KAZDEJ Z FUNKCJI ?? czy to musi być
-5)
-6)
+5)spr cyz other guest sa ptarzeni jako nullptr czy empty? (bo powinni jako empty)
+6)YYYY-MM-DD fomrat daty 2026-10-20

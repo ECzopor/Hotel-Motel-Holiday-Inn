@@ -68,12 +68,13 @@ public class Stay {
 
         list.add(main_guest.get_info());
         String str = "";
-        if(other_guests != null)
+        if(other_guests != null && !other_guests.isEmpty())
         {
             for(Guest g : other_guests)
             {
-                str += g.get_info();
+                str += g.get_info() + ";";
             }
+            str = str.substring(0, str.length()-1);
         }
         list.add(str);
         list.add(starting_date.toString());
@@ -82,5 +83,4 @@ public class Stay {
 
         return list;
     }
-
 }

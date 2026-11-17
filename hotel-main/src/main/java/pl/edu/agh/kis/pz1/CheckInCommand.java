@@ -83,8 +83,7 @@ public class CheckInCommand implements Command{
 
             if(date_string.isEmpty())break;
             try{
-                DateTimeFormatter formater = DateTimeFormatter.ofPattern("dd MM yyyy");
-                date = LocalDate.parse(date_string, formater);
+                date = LocalDate.parse(date_string);
                 break;
             }
             catch(DateTimeParseException e)

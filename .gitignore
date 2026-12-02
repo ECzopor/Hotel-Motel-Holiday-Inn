@@ -1,0 +1,12 @@
+target/
+**/target/
+
+*.iml
+.idea/
+*.ipr
+*.iws
+.vscode/
+*.DS_Store
+
+saved-hotel*.csv
+todo.txt

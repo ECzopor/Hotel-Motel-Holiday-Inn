@@ -4,11 +4,23 @@ import java.util.Scanner;
 
 public class CheckOutCommand implements Command{
     Hotel hotel;
+
+    /***
+     * Constructor for "checkout"
+     * @param h - hotel
+     */
     CheckOutCommand(Hotel h)
     {
         hotel = h;
     }
 
+    /***
+     * Executes the check-out process: asks for a room number, validates if the room exists
+     * and is currently occupied, calculates the total price for the visit, frees the room,
+     * and displays the due payment.
+     *
+     * @return true to keep the application running loop active
+     */
     @Override
     public boolean execute()
     {

@@ -3,6 +3,11 @@ import java.util.ArrayList;
 import  java.util.List;
 import java.util.Objects;
 
+/***
+ * MyMap wykorzystuje dwie listy, jedną dla kluczy i drugą dla wartośc
+ * @param <K> -type of key values
+ * @param <V> - type of elements
+ */
 public class MyMap<K,V> implements Map<K, V>{
     private List<K> keys_ls;
     private List<V> vals_ls;
@@ -13,6 +18,13 @@ public class MyMap<K,V> implements Map<K, V>{
         vals_ls= new ArrayList<>();
     }
 
+    /***
+     * Dodaje parę lub zastępuje wartość istniejącego klucza. W obu przypadkach zwraca true; brak
+     * duplikatu klucza.
+     * @param key
+     * @param value
+     * @return
+     */
     @Override
     public boolean put(K key, V value)
     {
@@ -27,6 +39,11 @@ public class MyMap<K,V> implements Map<K, V>{
         return true;
     }
 
+    /***
+     * get zwraca wartość albo null dla brakującego klucza
+     * @param key
+     * @return
+     */
     @Override
     public V get(K key)
     {
@@ -37,12 +54,22 @@ public class MyMap<K,V> implements Map<K, V>{
         else  return null;
     }
 
+    /***
+     * Niezależna lista, każdy klucz raz; modyfikacja listy wynikowej nie modyfikuje mapy. Kolejność
+     * dowolna.
+     * @return
+     */
     @Override
     public java.util.List<K> keys()
     {
         return new ArrayList<>(keys_ls);
     }
 
+    /***
+     * Usuwa obie części pary. true po usunięciu; false, gdy klucza nie było.
+     * @param key
+     * @return
+     */
     @Override
     public boolean remove(K key)
     {
@@ -58,6 +85,10 @@ public class MyMap<K,V> implements Map<K, V>{
         else return false;
     }
 
+    /***
+     * contains informuje o jego obecności.
+     * @return
+     */
     @Override
     public boolean contains(K key){
         return keys_ls.contains(key);

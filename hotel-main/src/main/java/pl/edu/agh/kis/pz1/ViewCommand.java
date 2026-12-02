@@ -1,7 +1,10 @@
 package pl.edu.agh.kis.pz1;
 
 import java.util.Scanner;
-
+/**
+ * Command "view" - asks for a room number and prints full information about
+ * that room (and its current stay, if the room is taken).
+ */
 public class ViewCommand implements Command{
     Hotel hotel;
     ViewCommand(Hotel h)
@@ -9,6 +12,12 @@ public class ViewCommand implements Command{
         hotel =h;
     }
 
+    /**
+     * Reads a room number from standard input and prints {@link Room#get_full_info()}.
+     *
+     * @return always {@code true}, the application keeps running
+     * @throws IllegalArgumentException if the room with the given number does not exist
+     */
     @Override
     public boolean execute()
     {

@@ -1,5 +1,7 @@
 package pl.edu.agh.kis.pz1;
-
+/**
+ * Command "prices" - prints the price for one day (in grosz) of every room in the hotel.
+ */
 public class PricesCommand implements Command{
     Hotel hotel;
 
@@ -7,7 +9,11 @@ public class PricesCommand implements Command{
     {
         hotel = h;
     }
-
+    /**
+     * Prints "room_number price_for_one_day" for every room.
+     *
+     * @return always {@code true}, the application keeps running
+     */
     @Override
     public boolean execute()
     {

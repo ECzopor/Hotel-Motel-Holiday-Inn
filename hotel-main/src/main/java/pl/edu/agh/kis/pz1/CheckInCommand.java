@@ -1,24 +1,32 @@
 package pl.edu.agh.kis.pz1;
 
-
-import java.time.Clock;
-import java.time.Instant;
 import java.time.LocalDate;
-import java.time.ZoneOffset;
-import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-
+/**
+ * Command "checkin" - interactively reads all reservation data from standard input
+ * (room number, main guest, other guests, date, number of days, notes)
+ * and reserves the chosen room.
+ */
 public class CheckInCommand implements Command{
     Hotel hotel;
     CheckInCommand(Hotel h)
     {
         hotel = h;
     }
-
     @Override
+    /**
+     * Runs the check-in dialog. Repeats each question until the input is valid:
+     * the room must exist and be free, guests must be given as "name surname",
+     * an empty date means today, the number of days cannot be negative.
+     *
+     * @return {@code true} if the reservation succeeded (the application keeps running),
+     *         {@code false} otherwise
+     * @throws IllegalArgumentException if {@link Room#reserve} rejects the reservation
+     *         (e.g. date in the future or too many guests for the room)
+     */
     public boolean execute()
     {
         System.out.println("Podaj numer pokoju: ");
@@ -73,9 +81,7 @@ public class CheckInCommand implements Command{
         }
 
 
-        Clock clock = Clock.fixed(
-                Instant.parse("2026-10-20T12:00:00Z"), ZoneOffset.UTC);
-        LocalDate date = LocalDate.now(clock);
+        LocalDate date = LocalDate.now();
         while(true)
         {
             System.out.println("Podaj datę zakwaterowania [DD MM YYYY] (Opcjonalne - jeżeli brak przyjmuję datę dzisiejszą: ");

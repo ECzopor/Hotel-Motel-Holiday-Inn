@@ -2,15 +2,19 @@ package pl.edu.agh.kis.pz1;
 
 import java.io.File;import java.io.FileNotFoundException;
 import java.io.FileReader;
-import java.io.FileWriter;import java.time.Clock;
-import java.time.Instant;
+import java.io.FileWriter;
 import java.time.LocalDate;
-import java.time.ZoneOffset;
 import java.util.Scanner;
 import com.opencsv.CSVReader;
 import com.opencsv.CSVWriter;
-
+/**
+ * Entry point of the hotel management application.
+ */
 public class Main {
+    /**
+     * Starts the application: loads or creates the hotel and runs the command loop.
+     * @param args - command line arguments (e.g. path to the CSV file)
+     */
     public static void main(String[] args) {
         Hotel hotel;
         int numer_of_parms_in_csv = 9;
@@ -49,18 +53,23 @@ public class Main {
         boolean endcode=true;
         CommandRegistry cr = new CommandRegistry();
         cr.legal_commands(hotel);
-        Scanner scanner = new Scanner(System.in);
-        while(scanner.hasNextLine() && endcode)
-        {
-            String line = scanner.nextLine().strip();
-            if(line.isEmpty())continue;
-            Command command = cr.create(line);
-            endcode = command.execute();
-        }
 
-        Clock clock = Clock.fixed(
-                Instant.parse("2026-10-20T12:00:00Z"), ZoneOffset.UTC);
-        LocalDate date = LocalDate.now(clock);
+        Scanner scanner = new Scanner(System.in);
+            while(endcode && scanner.hasNextLine())
+            {
+                String line = scanner.nextLine().strip();
+                if(line.isEmpty())continue;
+                try{
+                    Command command = cr.create(line);
+                    endcode = command.execute();
+                } catch (Exception e)
+                {
+                    System.out.println("Błąd: " + e.getMessage());
+                }
+            }
+
+
+        LocalDate date = LocalDate.now();
         String file_name = "saved-hotel" + date + ".csv";
         File file = new File(file_name);
         try(FileWriter output = new FileWriter(file);
@@ -73,11 +82,14 @@ public class Main {
                 String[] data = room.get_info_for_csv();
                 writer.writeNext(data);
             }
+            System.out.println("Dane sa zapisane");
         }
         catch(Exception e)
         {
             System.out.println("Błąd podczas zapisu danych");
             e.printStackTrace();
         }
+
+        System.exit(0);
     }
 }

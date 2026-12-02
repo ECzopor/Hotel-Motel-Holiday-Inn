@@ -1,3 +1,4 @@
+
 package pl.edu.agh.kis.pz1;
 
 import java.lang.reflect.Array;
@@ -10,11 +11,24 @@ import java.util.Objects;
 
 import static java.lang.Math.pow;
 
+/**
+ * The hotel: a set of floors with the same number of rooms on each floor.
+ * Rooms are stored in a {@code MyMap<Integer, Room>} keyed by room number.
+ */
 public class Hotel {
     private int number_of_rooms;
     private int number_of_floors;
     MyMap<Integer, Room> rooms;
 
+    /**
+     * Default constructor if CSV is not provided; the max_capacity of each room is the same as the floor the room is located on;
+     * the price is considered to be the base times the capacity; desc of each room is an empty string;
+     * the whole hotel is considered to have no guests at start.
+     *
+     * @param r - number of rooms per floor in the hotel
+     * @param f - number of floors in the hotel
+     * @param base - base price of the room for one person (in grosz)
+     */
     Hotel (int r, int f, int base)
     {
         number_of_floors=f;
@@ -31,12 +45,21 @@ public class Hotel {
             }
         }
     }
+    /**
+     * Constructor if CSV is provided
+     * @param r - numeber of rooms in the hotel
+     * @param f - number of floors in the hotel
+     */
     Hotel (int r, int f)
     {
         number_of_floors=f;
         number_of_rooms=r;
         rooms = new MyMap<>();
     }
+    /**
+     * insert_room - function for inserting new rooms in hotel, used during the csv read
+     * @param arr - an arr full of info about the Room and the stay (if the room is empty; that part of arr is full of "")
+     */
     public void insert_room(String[] arr)
     {
         //room_id, max_capacity, price_for_one_day, desc, main_guest, other_guests, starting_date, numer_of_days, notes)
@@ -72,14 +95,44 @@ public class Hotel {
         rooms.put(room_id, r);
 
     }
+
+    /***
+     * Function for returning data for csv save
+     * @return Array of strings (String[]) about the hotel (number of floors and rooms on each node)
+     */
     public String[] get_info_for_csv()
     {
         return new String[]{Integer.toString(number_of_rooms), Integer.toString(number_of_floors)};
     }
 
-
+    /***
+     * Getter for {@code MyMap<Integer, Room>} rooms of the hotel
+     * @return {@code MyMap<Integer, Room>} rooms
+     */
     public MyMap<Integer, Room> get_rooms()
     {
         return rooms;
     }
+
+    /**
+     * Compares hotels by number of rooms, number of floors and all rooms.
+     * @param o - object to compare with
+     * @return {@code true} if both hotels are equal
+     */
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Hotel hotel = (Hotel) o;
+        return number_of_rooms == hotel.number_of_rooms && number_of_floors == hotel.number_of_floors && Objects.equals(rooms, hotel.rooms);
+    }
+
+    /**
+     * Hash code consistent with {@link #equals(Object)}.
+     * @return hash code of the hotel
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(number_of_rooms, number_of_floors, rooms);
+    }
 }
+ 
